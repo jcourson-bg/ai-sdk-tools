@@ -197,8 +197,8 @@ export class Agent<
         : this.instructions;
 
     // Get memory addition from context if preloaded
-    const extendedContext = executionContext as ExtendedExecutionContext;
-    const memoryAddition = extendedContext._memoryAddition || "";
+    const extendedContext = executionContext as ExtendedExecutionContext | undefined;
+    const memoryAddition = extendedContext?._memoryAddition || "";
 
     // Build cache key for static parts
     const cacheKey = `${typeof this.instructions === "string" ? this.instructions : "dynamic"}_${this.handoffAgents.length}_${this.memory?.workingMemory?.enabled || false}`;
