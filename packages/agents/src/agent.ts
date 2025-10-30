@@ -197,6 +197,8 @@ export class Agent<
         : this.instructions;
 
     // Get memory addition from context if preloaded
+    // executionContext is undefined when stream() called with just { messages } (e.g. from simple route handlers)
+    // Must use optional chaining or it crashes on ._memoryAddition access
     const extendedContext = executionContext as ExtendedExecutionContext | undefined;
     const memoryAddition = extendedContext?._memoryAddition || "";
 
